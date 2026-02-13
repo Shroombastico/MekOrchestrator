@@ -27,10 +27,10 @@ Architecture:
   Phase 4: AUDITOR
 
 Usage:
-    python orchestrator_v3.py "feature-name" "Description"
-    python orchestrator_v3.py "feature-name" "Description" --ralph
-    python orchestrator_v3.py --resume
-    python orchestrator_v3.py --status
+    python MekOrchestrator.py "feature-name" "Description"
+    python MekOrchestrator.py "feature-name" "Description" --ralph
+    python MekOrchestrator.py --resume
+    python MekOrchestrator.py --status
 """
 
 import subprocess
@@ -784,11 +784,11 @@ Reason: {error}
 
 The pipeline state has been saved. To resume tomorrow:
 
-    python orchestrator_v3.py --resume
+    python MekOrchestrator.py --resume
 
 Or check status:
 
-    python orchestrator_v3.py --status
+    python MekOrchestrator.py --status
 
 {'═' * 60}{Colors.END}
 """)
@@ -882,7 +882,7 @@ def main():
             if state.paused_at:
                 print(f"""
 {Colors.CYAN}To resume the paused pipeline:{Colors.END}
-    python orchestrator_v3.py --resume
+    python MekOrchestrator.py --resume
 """)
         else:
             print("No active pipeline")
@@ -899,14 +899,14 @@ def main():
     else:
         print("""
 Usage:
-    python orchestrator_v3.py "feature-name" "Feature description"
-    python orchestrator_v3.py "feature-name" "Description" --ralph
-    python orchestrator_v3.py --resume
-    python orchestrator_v3.py --status
+    python MekOrchestrator.py "feature-name" "Feature description"
+    python MekOrchestrator.py "feature-name" "Description" --ralph
+    python MekOrchestrator.py --resume
+    python MekOrchestrator.py --status
 
 Example:
-    python orchestrator_v3.py "user-badges" "Add achievement badges to user profiles"
-    python orchestrator_v3.py "dark-mode" "Implement dark mode toggle" --ralph
+    python MekOrchestrator.py "user-badges" "Add achievement badges to user profiles"
+    python MekOrchestrator.py "dark-mode" "Implement dark mode toggle" --ralph
         """)
 
 

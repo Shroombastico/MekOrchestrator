@@ -31,33 +31,33 @@ That's it. No `pip install` needed.
 
 ### Run from your project directory
 
-Copy or symlink `orchestrator_v3.py` into your project, or call it with its full path:
+Copy or symlink `MekOrchestrator.py` into your project, or call it with its full path:
 
 ```bash
 # Basic usage
-python /path/to/MekOrchestrator/orchestrator_v3.py "feature-name" "Description of the feature"
+python MekOrchestrator.py "feature-name" "Description of the feature"
 
 # With Ralph mode (auto-retry, recommended for complex features)
-python /path/to/MekOrchestrator/orchestrator_v3.py "feature-name" "Description" --ralph
+python MekOrchestrator.py "feature-name" "Description" --ralph
 
 # Check status of current pipeline
-python /path/to/MekOrchestrator/orchestrator_v3.py --status
+python MekOrchestrator.py --status
 
 # Resume after interruption or rate limit
-python /path/to/MekOrchestrator/orchestrator_v3.py --resume
+python MekOrchestrator.py --resume
 ```
 
 ### Examples
 
 ```bash
 # Simple feature
-python orchestrator_v3.py "user-badges" "Add achievement badges to user profiles"
+python MekOrchestrator.py "user-badges" "Add achievement badges to user profiles"
 
 # Complex feature with Ralph loop
-python orchestrator_v3.py "marketplace-escrow" "Implement escrow payment system for marketplace" --ralph
+python MekOrchestrator.py "marketplace-escrow" "Implement escrow payment system for marketplace" --ralph
 
 # Dark mode
-python orchestrator_v3.py "dark-mode" "Implement dark mode toggle with system preference detection" --ralph
+python MekOrchestrator.py "dark-mode" "Implement dark mode toggle with system preference detection" --ralph
 ```
 
 ## What Gets Created
@@ -98,14 +98,14 @@ If Claude's API rate limit is hit, the pipeline **pauses gracefully** instead of
 ⏸️  RATE LIMIT REACHED - PIPELINE PAUSED
 
 To resume tomorrow:
-    python orchestrator_v3.py --resume
+    python MekOrchestrator.py --resume
 ```
 
 State is fully preserved - just `--resume` when your quota resets.
 
 ## Configuration
 
-Edit the constants at the top of `orchestrator_v3.py`:
+Edit the constants at the top of `MekOrchestrator.py`:
 
 ```python
 AGENT_TIMEOUT = 900           # 15 minutes per agent
@@ -115,14 +115,14 @@ RATE_LIMIT_RETRY_DELAY = 60   # Wait time on rate limit
 
 ## Customizing Agent Prompts
 
-The agent prompts are defined in `ROLE_PROMPTS` inside `orchestrator_v3.py`. You can customize them for your project's specific needs (frameworks, conventions, etc.).
+The agent prompts are defined in `ROLE_PROMPTS` inside `MekOrchestrator.py`. You can customize them for your project's specific needs (frameworks, conventions, etc.).
 
 ## Files Overview
 
 | File | Description |
 |------|-------------|
-| `orchestrator_v3.py` | Main orchestrator (recommended) |
-| `orchestrator_v2.py` | Previous version (for reference) |
+| `MekOrchestrator.py` | Full orchestrator with smart context sharing (recommended) |
+| `MekOrchestrator_light.py` | Lightweight version without context sharing |
 | `ralph.py` | Ralph loop helper |
 | `compare_tokens.py` | Token usage comparison tool |
 | `ORCHESTRATOR_GUIDE.md` | Detailed guide on the architecture |
@@ -147,8 +147,8 @@ v3 uses ~70% fewer tokens than naive approaches by keeping agent context minimal
 - Try `--ralph` mode for automatic retries
 
 **Pipeline stuck?**
-- `python orchestrator_v3.py --status` to see where it stopped
-- `python orchestrator_v3.py --resume` to continue
+- `python MekOrchestrator.py --status` to see where it stopped
+- `python MekOrchestrator.py --resume` to continue
 
 **State corruption?**
 - Delete `.pipeline/` and restart

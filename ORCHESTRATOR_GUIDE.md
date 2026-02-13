@@ -15,7 +15,7 @@ Vollständige Anleitung für autonome AI-Entwicklungsworkflows mit Claude Code.
 │  │                                                                          │
 │  ├─► Komplettes Feature (DB + API + Frontend + Tests)                       │
 │  │   └─► Orchestrator v3 mit --ralph                                        │
-│  │       python orchestrator_v3.py "feature" "Beschreibung" --ralph         │
+│  │       python MekOrchestrator.py "feature" "Beschreibung" --ralph         │
 │  │                                                                          │
 │  ├─► Einzelne Aufgabe iterativ lösen (Bug fix, Refactoring)                 │
 │  │   └─► /ralph-loop Plugin (in Claude Code)                                │
@@ -27,7 +27,7 @@ Vollständige Anleitung für autonome AI-Entwicklungsworkflows mit Claude Code.
 │  │                                                                          │
 │  └─► Overnight/Unbeaufsichtigt                                              │
 │      └─► Orchestrator v3 mit --ralph (hat Graceful Limit Handling)          │
-│          python orchestrator_v3.py "feature" "Beschreibung" --ralph         │
+│          python MekOrchestrator.py "feature" "Beschreibung" --ralph         │
 │                                                                             │
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
@@ -79,22 +79,22 @@ Ein Python-Script das 6 spezialisierte Agents koordiniert um komplette Features 
 
 ```bash
 # Normaler Modus (1 Iteration pro Agent)
-python orchestrator-v2/orchestrator_v3.py "feature-name" "Feature Beschreibung"
+python MekOrchestrator.py "feature-name" "Feature Beschreibung"
 
 # Ralph Modus (bis zu 10 Iterationen pro Agent)
-python orchestrator-v2/orchestrator_v3.py "feature-name" "Feature Beschreibung" --ralph
+python MekOrchestrator.py "feature-name" "Feature Beschreibung" --ralph
 
 # Status prüfen
-python orchestrator-v2/orchestrator_v3.py --status
+python MekOrchestrator.py --status
 
 # Nach Pause/Rate-Limit weitermachen
-python orchestrator-v2/orchestrator_v3.py --resume
+python MekOrchestrator.py --resume
 ```
 
 ### Beispiel: Neues Feature
 
 ```bash
-python orchestrator-v2/orchestrator_v3.py "user-achievements" \
+python MekOrchestrator.py "user-achievements" \
   "Add achievement badges to user profiles. Users earn badges for:
    - First post (welcome badge)
    - 10 posts (active member)
@@ -241,19 +241,19 @@ Ein einfaches Python-Script für Ralph-Loops ohne das Plugin.
 
 ```bash
 # Einfacher Loop
-python orchestrator-v2/ralph.py "Fix the login bug"
+python ralph.py "Fix the login bug"
 
 # Mit mehr Iterationen
-python orchestrator-v2/ralph.py "Refactor the API" --max 10
+python ralph.py "Refactor the API" --max 10
 
 # Mit Stop-Bedingung
-python orchestrator-v2/ralph.py "Make tests pass" --until "All tests passed"
+python ralph.py "Make tests pass" --until "All tests passed"
 
 # Status prüfen
-python orchestrator-v2/ralph.py --status
+python ralph.py --status
 
 # Progress löschen
-python orchestrator-v2/ralph.py --clean
+python ralph.py --clean
 ```
 
 ---
@@ -306,7 +306,7 @@ python orchestrator-v2/ralph.py --clean
 
 ```bash
 # Abends starten
-python orchestrator-v2/orchestrator_v3.py "notification-system" \
+python MekOrchestrator.py "notification-system" \
   "Implement push notifications:
    - DB: notification_settings, notifications tables
    - API: CRUD endpoints, mark as read
@@ -315,10 +315,10 @@ python orchestrator-v2/orchestrator_v3.py "notification-system" \
   --ralph
 
 # Morgens prüfen
-python orchestrator-v2/orchestrator_v3.py --status
+python MekOrchestrator.py --status
 
 # Falls PAUSED: weitermachen
-python orchestrator-v2/orchestrator_v3.py --resume
+python MekOrchestrator.py --resume
 ```
 
 ### Beispiel: Overnight mit Ralph Plugin
@@ -373,10 +373,10 @@ claude -p "Say hello" --max-turns 1
 
 ```bash
 # Orchestrator: Status prüfen
-python orchestrator-v2/orchestrator_v3.py --status
+python MekOrchestrator.py --status
 
 # Falls PAUSED: Morgen weitermachen
-python orchestrator-v2/orchestrator_v3.py --resume
+python MekOrchestrator.py --resume
 
 # Ralph Plugin: Neue Session starten
 # Der Loop wurde automatisch gestoppt
@@ -389,7 +389,7 @@ python orchestrator-v2/orchestrator_v3.py --resume
 /cancel-ralph
 
 # Orchestrator: Ctrl+C und dann
-python orchestrator-v2/orchestrator_v3.py --status
+python MekOrchestrator.py --status
 ```
 
 ---
@@ -433,7 +433,7 @@ python orchestrator-v2/orchestrator_v3.py --status
 
 | Datei | Beschreibung |
 |-------|--------------|
-| `orchestrator_v3.py` | Haupt-Orchestrator (Diamond Architecture) |
+| `MekOrchestrator.py` | Haupt-Orchestrator (Diamond Architecture) |
 | `ralph.py` | Standalone Ralph Script |
 | `compare_tokens.py` | Token-Verbrauch Vergleich |
 | `INFORMATION_FLOW.md` | Wie Agents Informationen teilen |
