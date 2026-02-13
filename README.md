@@ -22,7 +22,7 @@ Each agent gets a fresh context with minimal prompts. State is shared via files,
 ## Installation
 
 ```bash
-git clone <this-repo-url> MekOrchestrator
+git clone https://github.com/Shroombastico/MekOrchestrator.git
 ```
 
 That's it. No `pip install` needed.
